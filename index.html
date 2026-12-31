@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050308">
+<meta name="description" content="AURA: descubrí locales, eventos y nuevas conexiones.">
+<title>AURA | Vida nocturna y conexiones</title>
+
+<style>
+:root {
+  --bg: #050308;
+  --panel: #100b18;
+  --pink: #ff00d4;
+  --purple: #8b35ff;
+  --blue: #354cff;
+  --white: #ffffff;
+  --muted: #b8b0c5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(5,3,8,.94);
+  border-bottom: 1px solid #26152f;
+  backdrop-filter: blur(14px);
+}
+nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 7px;
+  text-shadow: 0 0 16px var(--purple);
+}
+nav .links {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+nav a:hover { color: var(--pink); }
+.hero {
+  min-height: 570px;
+  padding: 65px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 38%,
+    #5b087c44 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 55%,
+    #17104433 0%, transparent 60%);
+}
+.logo {
+  width: min(100%, 650px);
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 28px;
+  filter: drop-shadow(0 0 15px #9a22ff44);
+}
+h1 {
+  font-size: clamp(32px, 7vw, 60px);
+  margin: 0 0 18px;
+  letter-spacing: 1px;
+}
+h1 span {
+  color: var(--pink);
+  text-shadow: 0 0 25px #ff00d477;
+}
+.hero p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 23px;
+  border-radius: 9px;
+  font-weight: bold;
+  border: 1px solid var(--purple);
+  cursor: pointer;
+}
+.primary {
+  background: linear-gradient(100deg, var(--purple), var(--pink));
+  color: white;
+  border: none;
+  box-shadow: 0 0 22px #a020ff35;
+}
+.secondary { background: #100b18; }
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 20px;
+  scroll-margin-top: 65px;
+}
+.eyebrow {
+  color: var(--pink);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+h2 { font-size: 30px; margin: 10px 0; }
+.intro { color: var(--muted); line-height: 1.7; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 28px;
+}
+.card {
+  background: linear-gradient(145deg, #171020, #0b0810);
+  border: 1px solid #382044;
+  border-radius: 16px;
+  padding: 24px 20px;
+  min-height: 185px;
+  transition: .2s;
+}
+.card:hover {
+  border-color: var(--pink);
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px #a020ff18;
+}
+.symbol {
+  font-size: 29px;
+  margin-bottom: 16px;
+}
+.card h3 { margin: 0 0 10px; }
+.card p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.community {
+  background: linear-gradient(120deg, #170c25, #0b0811);
+  border: 1px solid #42204f;
+  border-radius: 20px;
+  padding: 30px;
+}
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  border-top: 1px solid #26152f;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media(max-width:650px) {
+  nav { padding: 14px; }
+  .brand { font-size: 20px; letter-spacing: 4px; }
+  nav .links { gap: 11px; font-size: 11px; }
+  .hero { min-height: 490px; padding-top: 50px; }
+  .grid { grid-template-columns: 1fr; }
+  section { padding: 48px 18px; }
+  .card { min-height: auto; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <nav>
+    <a class="brand" href="#inicio">AURA</a>
+    <div class="links">
+      <a href="#locales">Locales</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#conexiones">Conexiones</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <img
+      class="logo"
+      src="aura-logo.png"
+      alt="Logo oficial de AURA"
+      onerror="this.style.display='none'"
+    >
+    <h1>Tu noche. <span>Tu mundo.</span></h1>
+    <p>
+      Descubrí lugares, encontrá eventos y conectá
+      con personas que quieren vivir la noche como vos.
+      Todo empieza en AURA.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#locales">Explorar AURA</a>
+      <a class="btn secondary" href="#conexiones">Descubrir conexiones</a>
+    </div>
+  </div>
+
+  <section id="locales">
+    <div class="eyebrow">Descubrí tu próximo destino</div>
+    <h2>La noche te espera</h2>
+    <p class="intro">
+      Encontrá bares, boliches y nuevos lugares.
+      Consultá información, promociones y eventos.
+    </p>
+    <div class="grid">
+      <article class="card">
+        <div class="symbol">✦</div>
+        <h3>Bares y boliches</h3>
+        <p>Descubrí locales y conocé lo que ofrece cada lugar.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">⌖</div>
+        <h3>Ubicaciones</h3>
+        <p>Encontrá direcciones y mapas para llegar a tu destino.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">♢</div>
+        <h3>Promociones</h3>
+        <p>Enterate de ofertas, menús y novedades de los locales.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="eventos">
+    <div class="eyebrow">Siempre hay algo por vivir</div>
+    <h2>Eventos y experiencias</h2>
+    <p class="intro">
+      Una sección para descubrir fiestas, música en vivo,
+      promociones especiales y próximos eventos.
+    </p>
+    <div class="community">
+      <h3>Tu próxima salida empieza acá.</h3>
+      <p class="intro">
+        El calendario y los eventos se conectarán al sistema
+        para que el administrador pueda publicarlos y editarlos.
+      </p>
+    </div>
+  </section>
+
+  <section id="conexiones">
+    <div class="eyebrow">Personas reales. Conexiones reales.</div>
+    <h2>Conocé gente en AURA</h2>
+    <p class="intro">
+      Creá tu perfil, compartí momentos y descubrí personas
+      de la comunidad.
+    </p>
+    <div class="grid">
+      <article class="card">
+        <div class="symbol">♡</div>
+        <h3>Likes y matches</h3>
+        <p>Expresá interés y conectá cuando sea mutuo.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">◎</div>
+        <h3>Muro social</h3>
+        <p>Compartí fotos y momentos de tus salidas.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">▤</div>
+        <h3>Chat privado</h3>
+        <p>Conversá de forma privada después de conseguir un match.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="cuenta">
+    <div class="community">
+      <div class="eyebrow">Bienvenido a otro nivel</div>
+      <h2>Tu experiencia AURA</h2>
+      <p class="intro">
+        Estamos preparando el registro, los perfiles personales
+        y las herramientas para administrar la comunidad.
+      </p>
+      <a class="btn primary" href="#inicio">Volver al inicio</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="brand">AURA</div>
+  <p>Vida nocturna · Locales · Eventos · Conexiones</p>
+  <p>© AURA. Todos los derechos reservados.</p>
+</footer>
+</body>
+</html>
