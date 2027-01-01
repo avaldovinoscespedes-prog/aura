@@ -290,7 +290,20 @@ footer {
         Estamos preparando el registro, los perfiles personales
         y las herramientas para administrar la comunidad.
       </p>
-      <a class="btn primary" href="#inicio">Volver al inicio</a>
+      
+<form id="aura-auth-form">
+  <label for="aura-email">Correo electrónico</label>
+  <input id="aura-email" type="email" placeholder="Tu correo electrónico" required>
+
+  <label for="aura-password">Contraseña</label>
+  <input id="aura-password" type="password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+
+  <button class="btn primary" type="button" id="aura-register">Registrarme</button>
+  <button class="btn" type="button" id="aura-login">Iniciar sesión</button>
+
+  <p id="aura-auth-message" role="status"></p>
+</form>
+
     </div>
   </section>
 </main>
@@ -314,7 +327,48 @@ const SUPABASE_KEY = "sb_publishable_cL9BRgyGP0WY0eyQI1lMTg_xc3jaUwF";
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
-);
+);    
+
+document.getElementById("aura-register").addEventListener("click", async () => {
+  const email = document.getElementById("aura-email").value.trim();
+  const password = document.getElementById("aura-password").value;
+  const message = document.getElementById("aura-auth-message");
+
+  message.textContent = "Creando tu cuenta...";
+
+  const { data, error } = await supabase.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+  } else if (data.session) {
+    message.textContent = "¡Bienvenido a AURA! Tu cuenta está activa.";
+  } else {
+    message.textContent = "Cuenta creada. Revisa tu correo para confirmar el registro.";
+  }
+});
+
+document.getElementById("aura-login").addEventListener("click", async () => {
+  const email = document.getElementById("aura-email").value.trim();
+  const password = document.getElementById("aura-password").value;
+  const message = document.getElementById("aura-auth-message");
+
+  message.textContent = "Iniciando sesión...";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+  } else {
+    message.textContent = "¡Bienvenido de nuevo a AURA!";
+  }
+});
+
 </script>
 </body>
 </html>
